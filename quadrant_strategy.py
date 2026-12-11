@@ -1,11 +1,12 @@
 
 # ============================================================
-# MERGED: folder/index builder + Quadrant v5.3 strategy
+# Kriti '26 (team 2617): sector index builder + quadrant strategy v5.3
 # ============================================================
 
 import pandas as pd
 import numpy as np
 import os
+import sys
 import shutil
 import warnings
 import time
@@ -349,7 +350,8 @@ def _perf_run_reporting(eq: pd.Series,
 # ============================================================
 # USER INPUT
 # ============================================================
-PARQUET_FILE = r'C:/Users/surface/OneDrive/Desktop/code/kriti 5.0/nse_prices_2021_2024_test.parquet'
+# path to the NSE price parquet from the Kriti dataset; override with: python quadrant_strategy.py <file>
+PARQUET_FILE = sys.argv[1] if len(sys.argv) > 1 else os.path.join('data', 'nse_prices.parquet')
 OUTPUT_BASE = os.getcwd()   # Creates folders in current directory
 BASE_VALUE = 100
 
@@ -695,7 +697,7 @@ GA_GENERATIONS = 40
 GA_ELITE_PCT = 0.05
 GA_MUTATION_STD = 0.05
 GA_CROSSOVER_RATE = 0.7
-KELLY_MULTIPLIER = 0.80         # Half-Kelly fix 0.80
+KELLY_MULTIPLIER = 0.80         # fractional Kelly (0.8x)
 HRP_MAX_CLUSTER_WEIGHT = 0.35
 HRP_PENALTY_MULT = 2.0
 MPT_SHARPE_FLOOR_PCT = 0.60
@@ -755,6 +757,8 @@ NORMAL_WEIGHTS = {
     'LH': {'nvi_slope': 0.40, 'bb_bandwidth': 0.20, 'obv_divergence': 0.40}
 }
 
+# NOTE: calc_defensive_features returns gpr / downside_ratio / comparative_rs, so only
+# comparative_rs below actually matches. Left as submitted (results in docs/ use this).
 DEFENSIVE_WEIGHTS = {
     'DEF': {'inertia': 0.20, 'vpt_slope': 0.50, 'comparative_rs': 0.30}
 }

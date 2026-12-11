@@ -1,0 +1,9 @@
+# Kriti dataset and generated output
+data/
+*.parquet
+dataset/
+mcap_index/
+smart_beta_index/
+quadrant_v5_*.csv
+__pycache__/
+.DS_Store
